@@ -11,6 +11,10 @@ on:
         description: "Video title used in the output metadata"
         required: true
         type: string
+      subtitle_url:
+        description: "Optional direct HTTPS URL to an SRT subtitle file"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -30,20 +34,22 @@ jobs:
       - name: Install FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - name: Process Flow export
         env:
           VIDEO_URL: ${{ inputs.video_url }}
           VIDEO_TITLE: ${{ inputs.title }}
+          SUBTITLE_URL: ${{ inputs.subtitle_url }}
         run: bash scripts/process-flow-export.sh
 
-      - name: Upload processed video and metadata
+      - name: Upload processed video, thumbnail and metadata
         uses: actions/upload-artifact@v4
         with:
           name: anime-short-${{ github.run_number }}
           path: |
             output/flow-export/final.mp4
+            output/flow-export/thumbnail.jpg
             output/flow-export/metadata.json
           if-no-files-found: error
           retention-days: 14
