@@ -15,6 +15,7 @@ on:
         description: "Optional direct HTTPS URL to an SRT subtitle file"
         required: false
         type: string
+        default: ""
 
 permissions:
   contents: read
@@ -40,7 +41,7 @@ jobs:
         env:
           VIDEO_URL: ${{ inputs.video_url }}
           VIDEO_TITLE: ${{ inputs.title }}
-          SUBTITLE_URL: ${{ inputs.subtitle_url }}
+          SUBTITLE_URL: ${{ github.event.inputs.subtitle_url || '' }}
         run: bash scripts/process-flow-export.sh
 
       - name: Upload processed video, thumbnail and metadata
