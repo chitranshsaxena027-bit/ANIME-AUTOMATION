@@ -1,4 +1,14 @@
 const LANGUAGES = {
+  hi: {
+    label: "हिन्दी",
+    name: "Hindi",
+    cta: "ऐसी और कहानियों के लिए फॉलो करें!",
+    voices: [
+      { id: "hi-IN-MadhurNeural", label: "Madhur (पुरुष)", gender: "male" },
+      { id: "hi-IN-SwaraNeural", label: "Swara (महिला)", gender: "female" },
+    ],
+    defaultVoice: "hi-IN-MadhurNeural",
+  },
   tr: {
     label: "Turkce",
     name: "Turkish",
