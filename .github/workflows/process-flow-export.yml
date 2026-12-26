@@ -1,0 +1,49 @@
+name: Process Google Flow Export
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "Direct HTTPS download URL for the exported MP4 (must be publicly downloadable)"
+        required: true
+        type: string
+      title:
+        description: "Video title used in the output metadata"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flow-export-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Process Flow export
+        env:
+          VIDEO_URL: ${{ inputs.video_url }}
+          VIDEO_TITLE: ${{ inputs.title }}
+        run: bash scripts/process-flow-export.sh
+
+      - name: Upload processed video and metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: anime-short-${{ github.run_number }}
+          path: |
+            output/flow-export/final.mp4
+            output/flow-export/metadata.json
+          if-no-files-found: error
+          retention-days: 14
