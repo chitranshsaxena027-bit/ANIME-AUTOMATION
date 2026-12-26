@@ -20,7 +20,7 @@ THUMBNAIL="output/flow-export/thumbnail.jpg"
 SUBTITLES="output/flow-export/subtitles.srt"
 
 echo "Downloading exported video..."
-curl --fail --location --silent --show-error \
+curl --fail --location --proto '=https' --proto-redir '=https' --silent --show-error \
   --retry 3 --connect-timeout 20 --max-time 900 \
   --max-filesize 500000000 \
   "$VIDEO_URL" --output "$INPUT"
@@ -45,7 +45,7 @@ fi
 HAS_SUBTITLES=false
 if [[ -n "${SUBTITLE_URL:-}" ]]; then
   echo "Downloading optional SRT subtitles..."
-  curl --fail --location --silent --show-error \
+  curl --fail --location --proto '=https' --proto-redir '=https' --silent --show-error \
     --retry 2 --connect-timeout 20 --max-time 60 \
     --max-filesize 2000000 \
     "$SUBTITLE_URL" --output "$SUBTITLES"
