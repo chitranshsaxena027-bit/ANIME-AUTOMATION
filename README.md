@@ -167,3 +167,9 @@ See [SECURITY.md](SECURITY.md) for our vulnerability reporting policy and deploy
 ## License
 
 Released under the [MIT License](LICENSE). Ensure you comply with the Terms of Service of all integrated third-party APIs (Google Gemini, YouTube, TikTok, Meta/Instagram, Pexels, Pixabay).
+
+## Google Flow anime-video workflow
+
+This fork also includes a manual Google Flow export processor. Generate clips with your existing Flow subscription, then run the GitHub Actions workflow to normalize a clip to vertical 1080×1920, burn in an optional SRT subtitle file, create a thumbnail, and download the result as an Actions artifact. It does **not** automate Google Flow generation or publish videos automatically.
+
+See [Google Flow export workflow instructions](docs/GOOGLE-FLOW-WORKFLOW.md) for the exact steps and limitations. Hindi voice presets are also available in the existing dashboard language settings.
