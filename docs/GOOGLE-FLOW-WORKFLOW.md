@@ -1,28 +1,41 @@
 # Google Flow export processing
 
-This repository now has a **manual-import processing path** for videos generated in Google Flow. It does not automate Google Flow itself and does not use Gemini, Pexels, or Pixabay APIs.
+This repository includes a **manual-import processing path** for videos generated in Google Flow. It does not automate Google Flow itself and does not call the Gemini, Pexels, or Pixabay APIs.
 
 ## What it does
 
-1. You generate the anime clip in Google Flow using your existing subscription.
+1. Generate the anime clip in Google Flow using your existing subscription.
 2. Export/download the MP4 from Flow.
-3. Put the file somewhere that provides a **direct, publicly downloadable HTTPS URL**. Do not use a preview/share page that requires sign-in or displays an HTML page.
-4. In GitHub, open **Actions → Process Google Flow Export → Run workflow**.
-5. Enter the direct video URL and a title.
-6. When the run finishes, download the `anime-short-<run number>` artifact. It contains:
+3. Put the MP4 somewhere that provides a **direct, publicly downloadable HTTPS URL**. A preview/share page that requires sign-in or serves HTML is not a direct download.
+4. If you have subtitles, host an SRT file at a second direct HTTPS URL. Hindi Unicode text is supported when the subtitle file is UTF-8.
+5. In GitHub, open **Actions → Process Google Flow Export → Run workflow**.
+6. Enter the direct MP4 URL, title, and optional SRT URL.
+7. Download the `anime-short-<run number>` artifact when the run finishes. It contains:
    - `final.mp4`: H.264/AAC, 1080×1920, 30 fps
+   - `thumbnail.jpg`: frame captured from the processed video
    - `metadata.json`: source/output probe details and publication status
 
-## Current limits
+## Video processing limits
 
-- Input must be a direct HTTPS download URL accessible without a login. A normal Google Drive sharing/preview URL may not work; the workflow deliberately fails rather than pretending it downloaded a video.
+- MP4 input must be a direct HTTPS download accessible without login.
 - Maximum source size: 500 MB.
 - Maximum duration: 180 seconds.
-- The processor center-crops to 9:16. If your Flow export is landscape or square, parts of the frame may be cropped. Keep the important character/action centered.
-- This workflow preserves source audio when present. It does not generate Hindi voiceover, subtitles, story scripts, or character consistency.
-- It does not publish to YouTube, Instagram, or TikTok. Publishing remains disabled until each platform's credentials and upload requirements are configured and tested.
-- GitHub-hosted runners and artifact storage have usage limits. This is not a permanent media archive.
+- Optional SRT maximum size: 2 MB.
+- The processor center-crops to 9:16. Landscape/square footage may lose content at the edges; keep important characters/action near the center.
+- Existing source audio is preserved. This workflow does not create narration or write subtitles; it can burn in an SRT file you supply.
+- The thumbnail is a frame from the output, not a designed cover.
+- GitHub-hosted runners and artifact storage have usage limits. Artifacts are retained for 14 days, not as a permanent media archive.
+
+## Hindi voice preset in the existing dashboard
+
+The app's language presets now include Hindi with Microsoft Edge TTS voice IDs `hi-IN-MadhurNeural` and `hi-IN-SwaraNeural`. Availability depends on the upstream Edge TTS service; it is not a paid Google Flow feature. Select Hindi in the dashboard after this branch is merged.
+
+## Publishing safety
+
+- The existing YouTube uploader now defaults to **private** visibility. To change it, set `YOUTUBE_DEFAULT_PRIVACY_STATUS` to `private`, `unlisted`, or `public` in the server environment. Do not set public until you deliberately want public uploads.
+- Instagram publishing is deliberately blocked in this branch. The existing code used a fake placeholder URL; Meta needs a real public HTTPS media URL. A hosting adapter must be implemented and tested before Reels publishing can work.
+- No platform publishing is triggered by the Flow processing workflow.
 
 ## Security
 
-Never put API keys, OAuth tokens, passwords, or private character assets in this public repository. Do not paste private or authenticated URLs into workflow logs. The workflow only accepts HTTPS URLs and does not store credentials.
+This repository is public. Never commit API keys, OAuth tokens, passwords, private character reference images, or authenticated URLs. Use GitHub Secrets for credentials. Workflow input URLs should be public, disposable download URLs only; do not put private or signed long-lived links in a public run.
