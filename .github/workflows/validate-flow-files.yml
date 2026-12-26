@@ -1,0 +1,41 @@
+name: Validate Flow workflow files
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/**"
+      - "scripts/**"
+      - "src/languages.js"
+      - "src/upload/**"
+  push:
+    branches:
+      - "feature/flow-export-processing"
+    paths:
+      - ".github/workflows/**"
+      - "scripts/**"
+      - "src/languages.js"
+      - "src/upload/**"
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate shell script syntax
+        run: bash -n scripts/process-flow-export.sh
+
+      - name: Validate JavaScript syntax
+        run: |
+          node --check src/languages.js
+          node --check src/upload/youtube.js
+          node --check src/upload/instagram.js
