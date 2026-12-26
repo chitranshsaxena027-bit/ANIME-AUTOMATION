@@ -4,6 +4,11 @@ set -Eeuo pipefail
 : "${VIDEO_URL:?VIDEO_URL is required}"
 : "${VIDEO_TITLE:?VIDEO_TITLE is required}"
 
+# Treat accidental placeholder text as an omitted optional subtitle URL.
+if [[ "${SUBTITLE_URL:-}" == "subtitle_url)" || "${SUBTITLE_URL:-}" == "subtitle_url" ]]; then
+  SUBTITLE_URL=""
+fi
+
 require_https() {
   case "$1" in
     https://*) ;;
